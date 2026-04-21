@@ -1,0 +1,22 @@
+placement_mode,gf,curtailment_factor,total_pv_mw,effective_pv_mw,n_pv_units,max_vm_pu,min_vm_pu,max_line_loading_percent,max_trafo_loading_percent,ext_grid_p_mw_sum,power_flow_state,technical_state,first_limit_type
+distributed,1.0,0.7,0.0,0.0,0,1.03,0.9549,70.12,74.81,33.7169,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,1.0,0.7,11,1.03,0.9623,58.33,72.35,32.9771,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,2.0,1.4,11,1.03,0.9695,46.99,69.95,32.2456,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,3.0,2.1,11,1.03,0.9764,36.31,67.6,31.5219,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,4.0,2.8,11,1.03,0.9831,26.86,65.29,30.8058,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,5.0,3.5,11,1.03,0.9896,20.12,63.03,30.0969,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,6.0,4.2,11,1.03,0.9958,18.92,60.82,29.395,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,7.0,4.9,11,1.03,1.0015,23.9,59.52,28.6999,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,8.0,5.6,11,1.03,1.0066,32.19,59.04,28.0113,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,9.0,6.3,11,1.03,1.0067,41.76,58.55,27.3289,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,10.0,7.0,11,1.03,1.0068,51.85,58.07,26.6528,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,11.0,7.7,11,1.03,1.0068,62.16,57.58,25.9826,Netzbezug,Unkritisch,Keine Grenzverletzung
+distributed,1.0,0.7,12.0,8.4,11,1.0301,1.0067,72.54,57.1,25.3182,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,13.0,9.1,11,1.0351,1.0066,82.94,56.62,24.6595,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.0,9.8,11,1.04,1.0064,93.32,56.14,24.0064,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,15.0,10.5,11,1.0447,1.0063,103.68,55.66,23.3587,Netzbezug,Kritisch,Leitung
+distributed,1.0,0.7,16.0,11.2,11,1.0493,1.006,113.99,55.19,22.7163,Netzbezug,Kritisch,Leitung
+distributed,1.0,0.7,17.0,11.9,11,1.0538,1.0057,124.26,54.71,22.0793,Netzbezug,Kritisch,Überspannung
+distributed,1.0,0.7,18.0,12.6,11,1.0582,1.0054,134.48,54.24,21.4473,Netzbezug,Kritisch,Überspannung
+distributed,1.0,0.7,19.0,13.3,11,1.0625,1.0051,144.65,53.77,20.8205,Netzbezug,Kritisch,Überspannung
+distributed,1.0,0.7,20.0,14.0,11,1.0666,1.0047,154.78,53.3,20.1987,Netzbezug,Kritisch,Überspannung

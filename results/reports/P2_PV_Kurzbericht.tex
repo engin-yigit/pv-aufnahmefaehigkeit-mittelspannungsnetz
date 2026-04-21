@@ -1,0 +1,140 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Sprache und Schrift ---
+\usepackage{fontspec}
+\usepackage[ngerman]{babel}
+\setmainfont{Latin Modern Roman}
+\usepackage{microtype}
+
+% --- Seitenlayout ---
+\usepackage{geometry}
+\geometry{
+	top=1.35cm,
+	bottom=1.45cm,
+	left=1.6cm,
+	right=1.6cm
+}
+
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.22em}
+
+% --- Tabellen / Grafiken ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{
+	font=small,
+	labelfont=bf,
+	skip=2pt
+}
+
+% --- Listen ---
+\usepackage{enumitem}
+\setlist[itemize]{
+	leftmargin=1.2em,
+	itemsep=0.12em,
+	topsep=0.12em,
+	parsep=0pt,
+	partopsep=0pt
+}
+
+% --- Links ---
+\usepackage[hidelinks]{hyperref}
+
+% --- Abschnittsabstände kompakter machen ---
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{0.45em}{0.25em}
+
+% --- Float-Abstände kompakter ---
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+% --- Kleine Format-Helfer ---
+\newcommand{\reporttitle}{Technischer Kurzbericht: Aufnahmefähigkeit eines Mittelspannungsnetzes für zusätzliche PV-Einspeisung}
+\newcommand{\reportsubtitle}{Szenariobasierte Lastflussanalyse mit Python und pandapower}
+
+\begin{document}
+	
+	{\Large\bfseries \reporttitle \par}
+	\vspace{0.15em}
+	{\normalsize \reportsubtitle \par}
+	\vspace{0.2em}
+	{\small Portfolio-Projekt \textbar\ Repräsentatives CIGRE-Mittelspannungsnetz \textbar\ Stand: April 2026 \par}
+	
+	\vspace{0.3em}
+	\hrule
+	\vspace{0.35em}
+	
+	\section*{1. Kurzfassung}
+	
+	Dieses Dokument fasst ein technisches Portfolio-Projekt zur Bewertung zusätzlicher PV-Einspeisung in einem repräsentativen Mittelspannungsnetz zusammen. Untersucht werden die Auswirkungen steigender PV-Leistung auf maximale und minimale Knotenspannung, Leitungsauslastung, Transformatorauslastung und das Verhalten am Netzanschlusspunkt auf Basis stationärer Lastflussrechnungen mit Python und pandapower. Ergänzend werden ein Hosting-Capacity-Sweep und ein vereinfachter Mitigationstest eingesetzt, um sowohl die erste relevante technische Aufnahmegrenze als auch die Wirkung einer einfachen Gegenmaßnahme abzuschätzen. Die Ergebnisse zeigen, dass die Spannungsanhebung mit wachsender PV-Einspeisung systematisch zunimmt, die erste feinaufgelöste technische Grenze im betrachteten Modell jedoch durch die Leitungsauslastung bestimmt wird. Ohne Mitigation liegt diese Grenze bei ca.\ 10,3\,MW zusätzlicher PV-Leistung; mit vereinfachter Wirkleistungsbegrenzung verschiebt sie sich auf ca.\ 14,7\,MW brutto bzw.\ ca.\ 10,29\,MW effektiv.
+	
+	\section*{2. Netzmodell und methodisches Vorgehen}
+	
+	Als Netzmodell wird das repräsentative Mittelspannungs-Testnetz \texttt{create\_cigre\_network\_mv(with\_der=False)} aus \texttt{pandapower} verwendet. Es handelt sich nicht um ein reales Versorgungsgebiet, sondern um ein typisches Referenznetz für eine nachvollziehbare und reproduzierbare Portfolioanalyse. Das CIGRE-MV-Netz weist im Standard-Betriebspunkt bereits erhöhte Betriebsmittelbelastungen auf; durch eine einheitliche Lastskalierung auf 0{,}75 wird daher ein technisch sauberer und für die Szenarioanalyse besser geeigneter Referenzzustand hergestellt. Im Mittelpunkt steht dabei nicht die Abbildung eines konkreten Netzbetreibergebiets, sondern die systematische Bewertung relativer Veränderungen zwischen Referenzfall, PV-Szenarien, Hosting Capacity und Mitigation.
+	
+	\begin{itemize}
+		\item Stationäre Lastflussberechnung für sichtbare PV-Szenarien zwischen Referenzfall, erhöhter PV-Einspeisung, Stressfall und Mitigation
+		\item Bewertung von maximaler und minimaler Knotenspannung, maximaler Leitungsauslastung, Transformatorauslastung und Wirkleistung am \texttt{ext\_grid}
+		\item Hosting-Capacity-Sweep zur Abschätzung der ersten relevanten technischen Aufnahmegrenze unter konstanten Annahmen
+		\item Vereinfachter Mitigationstest durch netzorientierte Wirkleistungsbegrenzung mit einem Wirkleistungsfaktor von 0,70
+	\end{itemize}
+	
+	\section*{3. Zentrale Kennzahlen}
+	
+	\begin{table}[H]
+		\centering
+		\footnotesize
+		\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{4.0cm}}
+			\toprule
+			\textbf{Kennzahl} & \textbf{Ergebnis} \\
+			\midrule
+			Bereinigter Referenz-Betriebspunkt & Load scaling = 0,75 \\
+			Erste auffällige Überspannungs-Szenariostufe & S2 bei 12,0\,MW \\
+			Erste feinaufgelöste Hosting-Grenze ohne Mitigation & ca.\ 10,3\,MW \\
+			Erster Grenztyp ohne Mitigation & Leitung \\
+			Erste feinaufgelöste Hosting-Grenze mit Mitigation & ca.\ 14,7\,MW brutto \\
+			Effektive PV-Leistung an dieser Grenze & ca.\ 10,29\,MW \\
+			Rückspeisung im Sweep-Bereich & nicht erreicht \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	\section*{4. Zentrale Ergebnisse der Szenarioanalyse}
+	
+	Die Szenarioanalyse zeigt eine klare Veränderung des Netzverhaltens mit steigender PV-Integration. Besonders deutlich wird dies bei der maximalen Knotenspannung, die mit wachsender Einspeisung systematisch ansteigt. Parallel dazu nehmen auch die Leitungsauslastungen zu, während sich die Wirkleistung am Netzanschlusspunkt deutlich in Richtung geringeren Netzbezugs verschiebt. Im betrachteten Referenznetz ist damit eine klassische PV-bedingte Spannungsanhebung sichtbar; die erste feinaufgelöste technische Grenze wird im gewählten Modell jedoch nicht durch die Spannung, sondern durch die Leitungsauslastung bestimmt.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.66\textwidth]{../figures/hosting_capacity_spannung_vs_pv_mw.png}
+		\caption{Maximale Knotenspannung in Abhängigkeit von der gesamten PV-Leistung.}
+	\end{figure}
+	
+	\section*{5. Hosting Capacity und Mitigation}
+	
+	Der Hosting-Capacity-Sweep zeigt, dass die erste relevante technische Grenze ohne Mitigation bei ca.\ 10,3\,MW zusätzlicher PV-Leistung beginnt. Der maßgebende erste Grenztyp ist dabei die Leitungsauslastung. Der vereinfachte Mitigationstest verdeutlicht, dass eine netzorientierte Wirkleistungsbegrenzung die technische Belastung im Stressfall sichtbar reduzieren und die sichtbare Hosting-Grenze nach oben verschieben kann. Mit Mitigation liegt die erste feinaufgelöste Grenze bei ca.\ 14,7\,MW brutto. Gleichzeitig zeigt der Vergleich mit der effektiven PV-Leistung von ca.\ 10,29\,MW, dass der tatsächliche Zusatznutzen begrenzt bleibt. Eine klare Rückspeisung wird im betrachteten Sweep-Bereich noch nicht erreicht.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.66\textwidth]{../figures/hosting_capacity_leitung_vs_pv_mw.png}
+		\caption{Hosting-Capacity-Analyse in Bezug auf die Leitungsauslastung.}
+	\end{figure}
+	
+	\section*{6. Grenzen der Analyse}
+	
+	\begin{itemize}
+		\item Verwendung eines repräsentativen Benchmark-Netzes statt eines real kalibrierten Versorgungsgebiets
+		\item Stationäre Lastflussanalyse ohne Zeitreihen, reale Einstrahlungsdaten oder probabilistische Einspeiseprofile
+		\item Vereinfachte technische Bewertungslogik zur Einordnung der Ergebnisse, kein formaler Netznachweis nach projektspezifischen Betreiberregeln
+	\end{itemize}
+	
+	\section*{7. Fazit}
+	
+	Das Projekt zeigt, dass zusätzliche PV-Einspeisung in einem repräsentativen Mittelspannungsnetz nicht nur zu steigenden Spannungen, sondern auch zu technisch relevanten Belastungen der Betriebsmittel führt. Obwohl der Projektkontext stark von der Frage der Überspannung motiviert ist, wird die erste feinaufgelöste technische Grenze im vorliegenden Modell durch die Leitungsauslastung bestimmt. Die vereinfachte Wirkleistungsbegrenzung verbessert die technische Situation und verschiebt die sichtbare Hosting-Grenze nach oben, der Gewinn an effektiver zusätzlicher PV-Leistung bleibt jedoch begrenzt. Insgesamt liefert das Projekt damit eine kompakte und nachvollziehbare technische Argumentation aus Szenariovergleich, einfacher Gegenmaßnahme und MW-basierter Grenzabschätzung.
+	
+\end{document}

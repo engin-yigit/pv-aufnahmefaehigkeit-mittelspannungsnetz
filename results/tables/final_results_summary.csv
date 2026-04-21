@@ -1,0 +1,7 @@
+Analyseblock,Brutto-PV [MW],Effektive PV [MW],Grenztyp,Ergebnis / Kommentar
+Referenz-Betriebspunkt,0.0,0.0,Keine Grenzverletzung,Bereinigter Referenzfall mit Lastskalierung 0.75
+Erste kritische Szenario-Stufe,16.0,12.0,Überspannung,S2_Erhoehte_PV
+Hosting Capacity ohne Mitigation (grob),11.0,11.0,Leitung,Erste kritische Grenze im groben Sweep
+Hosting Capacity ohne Mitigation (fein),10.3,10.3,Leitung,Feinaufgelöste erste kritische Grenze
+Hosting Capacity mit Mitigation (grob),15.0,10.5,Leitung,Erste kritische Grenze im Mitigation-Sweep
+Hosting Capacity mit Mitigation (fein),14.7,10.29,Leitung,Feinaufgelöste erste kritische Grenze mit Mitigation

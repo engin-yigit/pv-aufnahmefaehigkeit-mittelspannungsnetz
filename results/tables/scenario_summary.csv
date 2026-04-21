@@ -1,0 +1,6 @@
+case_name,placement_mode,total_pv_mw,gf,curtailment_factor,effective_pv_mw,max_vm_pu,min_vm_pu,max_line_loading_percent,max_trafo_loading_percent,ext_grid_p_mw_sum,power_flow_state,technical_state,first_limit_type
+S0_Referenz,-,0.0,0.0,1.0,0.0,1.03,0.9549,70.12,74.81,33.7169,Netzbezug,Unkritisch,Keine Grenzverletzung
+S1_Moderate_PV,distributed,8.0,0.5,1.0,4.0,1.03,0.9941,18.56,61.45,29.5949,Netzbezug,Unkritisch,Keine Grenzverletzung
+S2_Erhoehte_PV,distributed,16.0,0.75,1.0,12.0,1.0544,1.0057,125.72,54.64,21.9887,Netzbezug,Kritisch,Überspannung
+S3_Stressfall,weak_end,24.0,1.0,1.0,24.0,1.1337,0.9837,366.8,62.98,13.278,Netzbezug,Kritisch,Überspannung
+S3_M_Mitigation,weak_end,24.0,1.0,0.7,16.8,1.1048,0.9979,245.75,62.98,18.4552,Netzbezug,Kritisch,Überspannung

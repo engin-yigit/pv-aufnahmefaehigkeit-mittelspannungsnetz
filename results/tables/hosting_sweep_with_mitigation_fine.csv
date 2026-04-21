@@ -1,0 +1,12 @@
+placement_mode,gf,curtailment_factor,total_pv_mw,effective_pv_mw,n_pv_units,max_vm_pu,min_vm_pu,max_line_loading_percent,max_trafo_loading_percent,ext_grid_p_mw_sum,power_flow_state,technical_state,first_limit_type
+distributed,1.0,0.7,14.0,9.8,11,1.04,1.0064,93.32,56.14,24.0064,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.1,9.87,11,1.0405,1.0064,94.36,56.09,23.9414,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.2,9.94,11,1.0409,1.0064,95.4,56.05,23.8764,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.3,10.01,11,1.0414,1.0064,96.43,56.0,23.8115,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.4,10.08,11,1.0419,1.0064,97.47,55.95,23.7466,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.5,10.15,11,1.0424,1.0064,98.51,55.9,23.6818,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.6,10.22,11,1.0428,1.0063,99.54,55.85,23.6171,Netzbezug,Warnung,Keine Grenzverletzung
+distributed,1.0,0.7,14.7,10.29,11,1.0433,1.0063,100.58,55.81,23.5524,Netzbezug,Kritisch,Leitung
+distributed,1.0,0.7,14.8,10.36,11,1.0438,1.0063,101.61,55.76,23.4878,Netzbezug,Kritisch,Leitung
+distributed,1.0,0.7,14.9,10.43,11,1.0442,1.0063,102.65,55.71,23.4232,Netzbezug,Kritisch,Leitung
+distributed,1.0,0.7,15.0,10.5,11,1.0447,1.0063,103.68,55.66,23.3587,Netzbezug,Kritisch,Leitung
