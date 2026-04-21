@@ -17,14 +17,30 @@ The project is designed as a GitHub-ready engineering portfolio study with repro
 ### Hosting Capacity in Bezug auf die Leitungsauslastung
 ![Hosting Capacity: Leitungsauslastung vs. PV-Leistung](results/figures/hosting_capacity_leitung_vs_pv_mw.png)
 
-Diese Abbildung ist für die Einordnung der eigentlichen Hosting-Grenze zentral. Ohne Mitigation beginnt die erste feinaufgelöste technische Grenzverletzung bei ca. **10.3 MW** zusätzlicher PV-Leistung. Mit vereinfachter Wirkleistungsbegrenzung verschiebt sich diese Grenze auf ca. **14.7 MW brutto** bzw. **10.29 MW effektiv**. Der maßgebende erste Grenztyp bleibt dabei **Leitung**.
+Diese Abbildung ist für die Einordnung der eigentlichen Hosting-Grenze zentral. Ohne Mitigation beginnt die erste feinaufgelöste technische Grenzverletzung bereits bei ca. **10.3 MW** zusätzlicher PV-Leistung. Entscheidend ist dabei, dass der maßgebende erste Grenztyp im vorliegenden Modell **nicht die Spannung**, sondern die **Leitungsauslastung** ist.
+
+Mit vereinfachter Wirkleistungsbegrenzung verschiebt sich diese sichtbare Grenze auf ca. **14.7 MW brutto**. Gleichzeitig zeigt der Vergleich mit der **effektiven** PV-Leistung von nur ca. **10.29 MW**, dass der technische Zusatznutzen begrenzt bleibt: Die Maßnahme erhöht vor allem die sichtbar installierbare Brutto-PV-Leistung, während die physikalisch wirksam ins Netz eingespeiste Zusatzleistung nahezu auf demselben Niveau bleibt.
 
 ### Hosting Capacity in Bezug auf die maximale Knotenspannung
 ![Hosting Capacity: Spannung vs. PV-Leistung](results/figures/hosting_capacity_spannung_vs_pv_mw.png)
 
 Diese Abbildung zeigt, wie die maximale Knotenspannung mit steigender PV-Leistung zunimmt. Sie macht sichtbar, dass die Spannungsanhebung mit wachsender Einspeisung systematisch steigt. Gleichzeitig ist wichtig: Die **erste feinaufgelöste technische Grenze** wird im vorliegenden Projekt **nicht** durch die Spannung, sondern durch die **Leitungsauslastung** ausgelöst.
 
+### Ergänzende GF-Sensitivität der Hosting Capacity
+![GF-Sensitivität: Leitungsauslastung vs. Brutto-PV-Leistung](results/figures/hosting_capacity_leitung_vs_pv_mw_gf_sensitivity.png)
+
+Diese ergänzende Sensitivitätsanalyse zeigt, wie stark die sichtbare **Brutto-Aufnahmefähigkeit** von der Annahme zur gleichzeitigen PV-Einspeisung abhängt. Mit sinkendem **GF** verschiebt sich die erste technische Grenze zu höheren **Brutto-PV-Leistungen**. Gleichzeitig bleibt die **effektive PV-Leistung** an der ersten technischen Grenze in allen drei Fällen in einem ähnlichen Bereich von rund **10.4 bis 11.0 MW**. Damit wird deutlich, dass vor allem die installierbare Brutto-Leistung sensitiv auf den GF reagiert, während die physikalisch wirksame erste Grenzleistung des Netzes vergleichsweise robust bleibt.
+
+| GF   | Erste Brutto-PV [MW] | Erste effektive PV [MW] | Erster Grenztyp |
+| ---- | -------------------: | ----------------------: | --------------- |
+| 0.6  |                 18.0 |                    10.8 | Leitung         |
+| 0.8  |                 13.0 |                    10.4 | Leitung         |
+| 1.0  |                 11.0 |                    11.0 | Leitung         |
+
+**Hinweis:** Diese ergänzende GF-Sensitivitätsanalyse wurde mit gröberer Schrittweite durchgeführt und dient der Einordnung der Baseline. Sie ersetzt nicht den feinaufgelösten Basissweep mit der ersten Grenze bei ca. **10.3 MW** ohne Mitigation.
+
 ### Spannungsprofil im Referenzfall und Stressfall
+
 ![Spannungsprofil: Referenzfall vs. Stressfall](results/figures/spannungsprofil_ref_vs_stress.png)
 
 Diese Abbildung veranschaulicht die Veränderung des Spannungsprofils zwischen bereinigtem Referenzfall und Stressfall. Sie zeigt, dass sich die Spannungen unter hoher PV-Einspeisung insbesondere an netzferneren bzw. schwächeren Bereichen deutlich anheben und damit das Risiko einer **Überspannung** zunimmt.
@@ -51,6 +67,7 @@ Diese Abbildung zeigt das Verhalten der Wirkleistung am `ext_grid`. Im untersuch
 | Effektive PV-Leistung an dieser Grenze              |        ca. 10.29 MW |
 | Erster Grenztyp mit Mitigation                      |             Leitung |
 | Rückspeisung im Sweep-Bereich                       |      nicht erreicht |
+| Maximale Transformatorauslastung im Stressfall (S3) |        63.0 % |
 
 Diese kompakten Kennzahlen zeigen auf einen Blick, dass die Projektlogik zwar stark von **PV-bedingter Spannungsanhebung** motiviert ist, die **erste tatsächliche technische Grenze** im vorliegenden Modell jedoch durch die **Leitungsauslastung** bestimmt wird. Gleichzeitig wird sichtbar, dass die vereinfachte Wirkleistungsbegrenzung die zulässige **brutto** installierte PV-Leistung erhöht, der Gewinn bei der **effektiven** PV-Leistung jedoch begrenzt bleibt.
 
@@ -81,12 +98,14 @@ Als Netzmodell wird ein repräsentatives Mittelspannungsnetz aus `pandapower` ve
 **Wichtige Einordnung:**  
 Da es sich um ein Referenznetz und nicht um ein real kalibriertes Netz eines konkreten Netzbetreibers handelt, sind in diesem Projekt vor allem die **relativen Veränderungen** zwischen Referenzfall, Szenarien, Mitigation und Hosting Sweep aussagekräftig. Die Analyse dient daher einer technisch plausiblen Einordnung und nicht einem formalen Netznachweis.
 
+Zusätzlich wurde der Ausgangsbetriebspunkt über ein einheitliches **Load scaling von 0.75** bereinigt. Damit wird für die Szenarioanalyse ein technisch sauberer und besser vergleichbarer Referenzzustand hergestellt, da das verwendete Benchmark-Netz im Standardzustand bereits erhöhte Betriebsmittelbelastungen aufweist.
+
 Wesentliche Annahmen des Projekts:
 
 - PV-Anlagen werden als `sgen` modelliert.
-- In der Hauptanalyse wird mit `q_mvar = 0` gearbeitet.
+- In der Hauptanalyse wird mit `q_mvar = 0` gearbeitet. Ein möglicher spannungsstützender Beitrag realer PV-Wechselrichter über Q(U)- oder cos(φ)-Regelung wird damit bewusst nicht berücksichtigt; die Spannungsanhebung kann dadurch gegenüber dem realen Betrieb konservativ eher überschätzt werden.
 - Das Kern-Kandidatenset für die verteilte Platzierung bleibt im Hosting Sweep konstant.
-- Der Hosting Sweep erfolgt mit **festem GF = 1.0**.
+- Der Hosting Sweep erfolgt mit **festem GF = 1.0**. Diese Annahme dient bewusst als konservative **Worst-Case-Betrachtung** für die Spannungs- und Betriebsmittelbeanspruchung; unter realen Bedingungen wäre je nach Einspeisesituation häufig ein niedrigerer Gleichzeitigkeitsfaktor zu erwarten.
 - Die variable Größe ist die **gesamte zusätzliche PV-Leistung in MW**.
 - Die Mitigation wird als vereinfachte **Wirkleistungsbegrenzung** mit Faktor **0.70** modelliert.
 - Rückspeisung wird über die Wirkleistung am `ext_grid` bewertet.
@@ -122,12 +141,12 @@ Im deutschen Mittelspannungs-Kontext kann das Projekt als methodisch anwendungsn
 
 ## Zentrale Ergebnisse der Szenarioanalyse
 
-Die Szenarioanalyse zeigt, dass steigende PV-Integration die Spannungen im Netz sichtbar anhebt und gleichzeitig die Leitungsauslastungen deutlich erhöht. Der Stressfall macht diese Entwicklung besonders gut sichtbar, da dort sowohl höhere Spannungen als auch stärkere Belastungen in netzschwächeren Bereichen auftreten.
+Die Szenarioanalyse zeigt, dass steigende PV-Integration im betrachteten Mittelspannungsnetz sowohl die Spannungen als auch die Betriebsmittelbelastungen systematisch erhöht. Besonders wichtig ist dabei: Obwohl die Projektmotivation stark von der Frage der **PV-bedingten Spannungsanhebung** ausgeht, wird die **erste feinaufgelöste technische Grenze** im vorliegenden Modell **durch die Leitungsauslastung** bestimmt. Der Stressfall macht diese Entwicklung besonders gut sichtbar, da dort hohe PV-Leistung und eine ungünstigere Platzierung am schwachen Netzende zusammenwirken.
 
 Wesentliche Beobachtungen:
 
+- Die **erste feinaufgelöste technische Grenze** wird im Hosting Sweep durch die **Leitungsauslastung** bestimmt.
 - Mit wachsender PV-Leistung steigt die **maximale Knotenspannung** systematisch an.
-- Die Leitungen werden im Hosting Sweep zum **maßgebenden ersten Grenztyp**.
 - Die vereinfachte Wirkleistungsbegrenzung erhöht die zulässige **brutto** installierte PV-Leistung.
 - Der Gewinn an **effektiver** PV-Leistung bleibt trotz Mitigation vergleichsweise begrenzt.
 - Der Netzbezug am `ext_grid` nimmt mit steigender PV-Leistung deutlich ab.
@@ -141,10 +160,10 @@ Ergebnis:
 
 - Die Mitigation senkt die Spannungsanhebung und die Betriebsmittelbelastung sichtbar.
 - Die erste technische Hosting-Grenze verschiebt sich von ca. **10.3 MW** auf ca. **14.7 MW brutto**.
-- Gleichzeitig zeigt der Vergleich mit der **effektiven** PV-Leistung, dass der tatsächliche technische Zusatznutzen begrenzt bleibt.
+- Gleichzeitig zeigt der Vergleich mit der **effektiven** PV-Leistung von ca. **10.29 MW**, dass sich die physikalisch wirksame zusätzliche Einspeisung nur in sehr begrenztem Maß erhöht.
 - Der erste Grenztyp bleibt auch mit Mitigation **Leitung**.
 
-Damit zeigt das Projekt nicht nur das Problem, sondern auch die Wirkung einer einfachen, technisch plausiblen Gegenmaßnahme.
+Damit zeigt das Projekt nicht nur das Problem, sondern auch die Wirkung einer einfachen, technisch plausiblen Gegenmaßnahme. Zugleich macht der Vergleich zwischen **brutto** und **effektiv** deutlich, dass die vereinfachte Wirkleistungsbegrenzung vor allem die sichtbare Installationsgrenze verschiebt, den realen Zusatznutzen für die tatsächlich einspeisbare PV-Leistung jedoch nur begrenzt verbessert.
 
 ## Hosting-Capacity-Ansatz / Grenzpenetration
 

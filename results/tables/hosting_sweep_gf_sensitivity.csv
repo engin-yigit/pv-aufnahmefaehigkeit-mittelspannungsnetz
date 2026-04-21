@@ -1,0 +1,64 @@
+gf,total_pv_mw,effective_pv_mw,max_vm_pu,min_vm_pu,max_line_loading_percent,max_trafo_loading_percent,ext_grid_p_mw_sum,technical_state,first_limit_type
+0.6,0.0,0.0,1.03,0.9549,70.12,74.81,33.7169,Unkritisch,Keine Grenzverletzung
+0.6,1.0,0.6,1.03,0.9613,59.99,72.7,33.0823,Unkritisch,Keine Grenzverletzung
+0.6,2.0,1.2,1.03,0.9675,50.18,70.63,32.4538,Unkritisch,Keine Grenzverletzung
+0.6,3.0,1.8,1.03,0.9735,40.78,68.6,31.8311,Unkritisch,Keine Grenzverletzung
+0.6,4.0,2.4,1.03,0.9793,32.06,66.6,31.2141,Unkritisch,Keine Grenzverletzung
+0.6,5.0,3.0,1.03,0.985,24.56,64.64,30.6025,Unkritisch,Keine Grenzverletzung
+0.6,6.0,3.6,1.03,0.9905,19.54,62.71,29.9962,Unkritisch,Keine Grenzverletzung
+0.6,7.0,4.2,1.03,0.9958,18.92,60.82,29.395,Unkritisch,Keine Grenzverletzung
+0.6,8.0,4.8,1.03,1.0007,22.92,59.59,28.7988,Unkritisch,Keine Grenzverletzung
+0.6,9.0,5.4,1.03,1.0055,29.63,59.18,28.2074,Unkritisch,Keine Grenzverletzung
+0.6,10.0,6.0,1.03,1.0067,37.57,58.76,27.6206,Unkritisch,Keine Grenzverletzung
+0.6,11.0,6.6,1.03,1.0067,46.05,58.34,27.0384,Unkritisch,Keine Grenzverletzung
+0.6,12.0,7.2,1.03,1.0068,54.78,57.93,26.4607,Unkritisch,Keine Grenzverletzung
+0.6,13.0,7.8,1.03,1.0067,63.64,57.51,25.8873,Unkritisch,Keine Grenzverletzung
+0.6,14.0,8.4,1.0301,1.0067,72.54,57.1,25.3182,Warnung,Keine Grenzverletzung
+0.6,15.0,9.0,1.0344,1.0066,81.45,56.69,24.7532,Warnung,Keine Grenzverletzung
+0.6,16.0,9.6,1.0386,1.0065,90.36,56.28,24.1924,Warnung,Keine Grenzverletzung
+0.6,17.0,10.2,1.0427,1.0063,99.25,55.87,23.6356,Warnung,Keine Grenzverletzung
+0.6,18.0,10.8,1.0467,1.0062,108.1,55.46,23.0827,Kritisch,Leitung
+0.6,19.0,11.4,1.0506,1.0059,116.93,55.05,22.5338,Kritisch,Überspannung
+0.6,20.0,12.0,1.0544,1.0057,125.72,54.64,21.9887,Kritisch,Überspannung
+0.8,0.0,0.0,1.03,0.9549,70.12,74.81,33.7169,Unkritisch,Keine Grenzverletzung
+0.8,1.0,0.8,1.03,0.9634,56.68,72.01,32.8721,Unkritisch,Keine Grenzverletzung
+0.8,2.0,1.6,1.03,0.9715,43.86,69.27,32.038,Unkritisch,Keine Grenzverletzung
+0.8,3.0,2.4,1.03,0.9793,32.06,66.6,31.2141,Unkritisch,Keine Grenzverletzung
+0.8,4.0,3.2,1.03,0.9869,22.52,63.99,30.3999,Unkritisch,Keine Grenzverletzung
+0.8,5.0,4.0,1.03,0.9941,18.56,61.45,29.5949,Unkritisch,Keine Grenzverletzung
+0.8,6.0,4.8,1.03,1.0007,22.92,59.59,28.7988,Unkritisch,Keine Grenzverletzung
+0.8,7.0,5.6,1.03,1.0066,32.19,59.04,28.0113,Unkritisch,Keine Grenzverletzung
+0.8,8.0,6.4,1.03,1.0067,43.18,58.48,27.232,Unkritisch,Keine Grenzverletzung
+0.8,9.0,7.2,1.03,1.0068,54.78,57.93,26.4607,Unkritisch,Keine Grenzverletzung
+0.8,10.0,8.0,1.03,1.0067,66.6,57.38,25.6971,Unkritisch,Keine Grenzverletzung
+0.8,11.0,8.8,1.033,1.0066,78.48,56.83,24.9411,Warnung,Keine Grenzverletzung
+0.8,12.0,9.6,1.0386,1.0065,90.36,56.28,24.1924,Warnung,Keine Grenzverletzung
+0.8,13.0,10.4,1.044,1.0063,102.2,55.73,23.4509,Kritisch,Leitung
+0.8,14.0,11.2,1.0493,1.006,113.99,55.19,22.7163,Kritisch,Leitung
+0.8,15.0,12.0,1.0544,1.0057,125.72,54.64,21.9887,Kritisch,Überspannung
+0.8,16.0,12.8,1.0594,1.0053,137.39,54.1,21.2677,Kritisch,Überspannung
+0.8,17.0,13.6,1.0643,1.0049,149.0,53.57,20.5534,Kritisch,Überspannung
+0.8,18.0,14.4,1.0689,1.0044,160.54,53.03,19.8456,Kritisch,Überspannung
+0.8,19.0,15.2,1.0734,1.0039,172.03,52.49,19.1443,Kritisch,Überspannung
+0.8,20.0,16.0,1.0778,1.0033,183.46,51.96,18.4492,Kritisch,Überspannung
+1.0,0.0,0.0,1.03,0.9549,70.12,74.81,33.7169,Unkritisch,Keine Grenzverletzung
+1.0,1.0,1.0,1.03,0.9654,53.41,71.32,32.6626,Unkritisch,Keine Grenzverletzung
+1.0,2.0,2.0,1.03,0.9755,37.78,67.93,31.6248,Unkritisch,Keine Grenzverletzung
+1.0,3.0,3.0,1.03,0.985,24.56,64.64,30.6025,Unkritisch,Keine Grenzverletzung
+1.0,4.0,4.0,1.03,0.9941,18.56,61.45,29.5949,Unkritisch,Keine Grenzverletzung
+1.0,5.0,5.0,1.03,1.0023,24.95,59.45,28.6011,Unkritisch,Keine Grenzverletzung
+1.0,6.0,6.0,1.03,1.0067,37.57,58.76,27.6206,Unkritisch,Keine Grenzverletzung
+1.0,7.0,7.0,1.03,1.0068,51.85,58.07,26.6528,Unkritisch,Keine Grenzverletzung
+1.0,8.0,8.0,1.03,1.0067,66.6,57.38,25.6971,Unkritisch,Keine Grenzverletzung
+1.0,9.0,9.0,1.0344,1.0066,81.45,56.69,24.7532,Warnung,Keine Grenzverletzung
+1.0,10.0,10.0,1.0413,1.0064,96.29,56.0,23.8208,Warnung,Keine Grenzverletzung
+1.0,11.0,11.0,1.048,1.0061,111.05,55.32,22.8993,Kritisch,Leitung
+1.0,12.0,12.0,1.0544,1.0057,125.72,54.64,21.9887,Kritisch,Überspannung
+1.0,13.0,13.0,1.0606,1.0052,140.3,53.97,21.0885,Kritisch,Überspannung
+1.0,14.0,14.0,1.0666,1.0047,154.78,53.3,20.1987,Kritisch,Überspannung
+1.0,15.0,15.0,1.0723,1.004,169.16,52.63,19.319,Kritisch,Überspannung
+1.0,16.0,16.0,1.0778,1.0033,183.46,51.96,18.4492,Kritisch,Überspannung
+1.0,17.0,17.0,1.0831,1.0025,197.67,51.3,17.5893,Kritisch,Überspannung
+1.0,18.0,18.0,1.0881,1.0016,211.81,50.64,16.7391,Kritisch,Überspannung
+1.0,19.0,19.0,1.0929,1.0006,225.88,49.98,15.8985,Kritisch,Überspannung
+1.0,20.0,20.0,1.0975,0.9996,239.89,49.32,15.0675,Kritisch,Überspannung
