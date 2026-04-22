@@ -53,7 +53,7 @@ Diese Abbildung zeigt die topologische Struktur des verwendeten CIGRE-MV-Netzes 
 ### Netzbezug und Rückspeisung am Netzanschlusspunkt
 ![Rückspeisung vs. PV-Leistung](results/figures/rueckspeisung_vs_pv_mw.png)
 
-Diese Abbildung zeigt das Verhalten der Wirkleistung am `ext_grid`. Im untersuchten Sweep-Bereich sinkt der Netzbezug mit wachsender PV-Leistung deutlich ab. Eine klare Rückspeisung wurde im betrachteten Bereich jedoch noch nicht erreicht. Das Projekt zeigt damit nicht nur potenzielle Überspannungs- und Belastungsrisiken, sondern auch die Veränderung des Leistungsflusses am Netzanschlusspunkt.
+Diese Abbildung zeigt das Verhalten der Wirkleistung am `ext_grid`. Im untersuchten Sweep-Bereich sinkt der Netzbezug mit wachsender PV-Leistung deutlich ab. Eine klare Rückspeisung wurde im betrachteten Bereich jedoch noch nicht erreicht. Das Projekt zeigt damit nicht nur potenzielle Überspannungs- und Belastungsrisiken, sondern auch die Veränderung des Leistungsflusses am Netzanschlusspunkt. Im betrachteten Sweep-Bereich bleibt die Lastaufnahme des Netzes trotz steigender PV-Leistung insgesamt noch höher als die gleichzeitige PV-Einspeisung. Deshalb wird am Netzanschlusspunkt noch kein klarer Vorzeichenwechsel in Richtung Rückspeisung sichtbar.
 
 ## Szenarien und zentrale Kennzahlen
 
@@ -180,6 +180,7 @@ Für die Baseline-Analyse wurden konstante Annahmen verwendet:
 Die feinaufgelöste Untersuchung zeigt:
 
 - **ohne Mitigation** beginnt die erste technische Grenze bei ca. **10.3 MW**
+- Die sichtbaren Szenariostufen liefern nur eine grobe Einordnung. Der ergänzende Hosting-Capacity-Sweep zeigt, dass die tatsächliche erste technische Grenze bereits im Zwischenbereich zwischen diesen diskreten Szenariopunkten liegt und ohne Mitigation bei ca. **10.3 MW** beginnt.
 - **mit Mitigation** verschiebt sich diese Grenze auf ca. **14.7 MW brutto**
 - dies entspricht ca. **10.29 MW effektiver** PV-Leistung
 - der erste Grenztyp ist in beiden Fällen **Leitung**
