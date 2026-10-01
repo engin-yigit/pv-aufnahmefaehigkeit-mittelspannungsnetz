@@ -1,4 +1,4 @@
-# P2_PV_Hosting_Capacity
+# PV Hosting Capacity Analysis in a Medium-Voltage Distribution Grid
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![pandapower](https://img.shields.io/badge/pandapower-3.2.1-orange)
@@ -9,7 +9,7 @@
 This project investigates how increasing photovoltaic (PV) integration affects a representative medium-voltage distribution grid using Python and pandapower.  
 The analysis focuses on voltage rise, line loading, transformer loading, and the behaviour at the external grid connection under different PV scenarios.  
 In addition to a scenario-based assessment, the project includes a simplified mitigation test based on active power curtailment and a hosting-capacity-style sweep to estimate the first relevant technical limit.  
-A key result is that the first fine technical limit occurs at approximately **10.3 MW** of total additional PV capacity without mitigation. With simplified curtailment, this limit shifts to approximately **14.7 MW brutto**, corresponding to about **10.29 MW effective** PV power.  
+A key result is that the first fine technical limit occurs at approximately **10.3 MW** of total additional PV capacity without mitigation. With simplified curtailment, this limit shifts to approximately **14.7 MW gross**, corresponding to about **10.29 MW effective** PV power.  
 The project is designed as a GitHub-ready engineering portfolio study with reproducible notebook outputs, exported figures, tables, and technical interpretation in German.
 
 ## Zentrale Abbildungen
@@ -261,4 +261,3 @@ Mögliche fachliche Erweiterungen des Projekts wären:
 - Erweiterung um Zeitreihen oder probabilistische Ansätze
 
 Im aktuellen Stand ist das Projekt jedoch bewusst auf eine erste, technisch belastbare und GitHub-taugliche Portfoliofassung begrenzt.
-
