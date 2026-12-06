@@ -1,32 +1,34 @@
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Virtual environments
 .venv/
+.venv-docs/
 venv/
 env/
-
-# OS files
+.cache/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+data/raw/
+results/generated/
+*.aux
+*.log
+*.synctex.gz
+*.zip
 .DS_Store
 Thumbs.db
+.env
 
-# LaTeX build files (only for results/reports)
-results/reports/*.aux
-results/reports/*.log
-results/reports/*.out
-results/reports/*.synctex.gz
-results/reports/*.bbl
-results/reports/*.blg
-results/reports/*.fls
-results/reports/*.fdb_latexmk
-results/reports/*.toc
-results/reports/*.lof
-results/reports/*.lot
-results/reports/*.nav
-results/reports/*.snm
-results/reports/*.vrb
+# Weitere LaTeX-Hilfsdateien
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+# Lokaler HTML-Export des Notebooks
 results/reports/P2_PV_Hosting_Capacity.html
